@@ -1,5 +1,5 @@
 import { createDataService, dateUtils } from "./data-service.js";
-import { computeLeaderboard,computeLeaderboardForSeason,rankLeaderboard,totalClassXp,getSeasonRecords,completedBooksCount,completedBooksCountForSeason,getActiveSeason,getNextSeason,getSeasonGoal } from "./stats.js?v=20260915-seasons1";
+import { computeLeaderboard,computeLeaderboardForSeason,rankLeaderboard,totalClassXp,getSeasonRecords,completedBooksCount,completedBooksCountForSeason,getActiveSeason,getNextSeason,getSeasonGoal } from "./stats.js?v=20261201-season2mar";
 const $=id=>document.getElementById(id),esc=(v="")=>String(v).replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));let service,state,unsubscribe;
 const msg=(el,text,type="ok")=>el.innerHTML=text?`<div class="notice ${type}">${esc(text)}</div>`:"";
 const fmt=date=>new Intl.DateTimeFormat("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(`${date}T12:00:00`));
