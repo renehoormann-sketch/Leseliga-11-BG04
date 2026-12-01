@@ -1,5 +1,5 @@
 import { FIREBASE_CONFIG } from "./config.js";
-import { getActiveSeason } from "./stats.js?v=20260915-seasons1";
+import { getActiveSeason } from "./stats.js?v=20261201-season2mar";
 
 const SDK_VERSION = "12.18.0";
 const [{ initializeApp, getApps, getApp }, authMod, dbMod] = await Promise.all([
