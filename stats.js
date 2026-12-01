@@ -1,7 +1,7 @@
 export const SEASON_PLAN = [
   { id: "season1", number: 1, label: "Season 1 · September–November 2026", start: "2026-09-01", end: "2026-11-30", goalXp: 540 },
-  { id: "season2", number: 2, label: "Season 2 · Dezember 2026–Februar 2027", start: "2026-12-01", end: "2027-02-28", goalXp: 540 },
-  { id: "season3", number: 3, label: "Season 3 · März–Mai 2027", start: "2027-03-01", end: "2027-05-31", goalXp: 540 },
+  { id: "season2", number: 2, label: "Season 2 · Dezember 2026–März 2027", start: "2026-12-01", end: "2027-03-31", goalXp: 720 },
+  { id: "season3", number: 3, label: "Season 3 · April–Mai 2027", start: "2027-04-01", end: "2027-05-31", goalXp: 360 },
   { id: "season4", number: 4, label: "Season 4 · Juni-Finale 2027", start: "2027-06-01", end: "2027-06-27", goalXp: 180 }
 ];
 
@@ -33,5 +33,5 @@ export function completedBooksCount(state,uid){return completedBooksCountForSeas
 export function currentStreak(state,uid){const set=new Set(userRecords(state,uid).filter(r=>Number(r.xp)>0).map(r=>r.date));if(!set.size)return 0;let cursor=new Date();const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;if(!set.has(fmt(cursor))){cursor.setDate(cursor.getDate()-1);if(!set.has(fmt(cursor)))return 0;}let count=0;while(set.has(fmt(cursor))){count+=1;cursor.setDate(cursor.getDate()-1);}return count;}
 export function getPublicSeasonStats(state,uid,seasonId=null){const season=seasonById(state,seasonId);return publicSeasonStats(state,uid,season)||{xp:0,books:0,readingDays:0,longestStreak:0,bestWeekXp:0,weeks:{}};}
 export function activeSeasonMatchesToday(state){const season=getActiveSeason(state),d=new Date(),today=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;return today>=season.start&&today<=season.end;}
-export function getSeasonGoal(state){const season=getActiveSeason(state),custom=Number(state.config?.seasonGoals?.[season.id]);return Number.isFinite(custom)&&custom>0?custom:season.goalXp;}
+export function getSeasonGoal(state){const season=getActiveSeason(state),custom=Number(state.config?.seasonGoals?.[season.id]);const legacyDefault=(season.id==="season2"&&custom===540)||(season.id==="season3"&&custom===540);return Number.isFinite(custom)&&custom>0&&!legacyDefault?custom:season.goalXp;}
 export function activeMonthMatchesToday(activeMonth){const season=SEASON_PLAN.find(item=>item.start.startsWith(activeMonth));if(!season)return false;const d=new Date(),today=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;return today>=season.start&&today<=season.end;}
