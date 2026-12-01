@@ -1,5 +1,5 @@
 import { createDataService } from "./student-data-service.js?v=20260916-privacy1";
-import { computeLeaderboard, rankLeaderboard, totalClassXp, getActiveSeason, getSeasonGoal, getPublicSeasonStats } from "./stats.js?v=20260916-privacy1";
+import { computeLeaderboard, rankLeaderboard, totalClassXp, getActiveSeason, getSeasonGoal, getPublicSeasonStats } from "./stats.js?v=20261201-season2mar";
 const $=id=>document.getElementById(id);
 const esc=(v="")=>String(v).replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
 function renderPodium(rows){const medals=["🥈","🥇","🥉"],order=[rows[1],rows[0],rows[2]];$("podium").innerHTML=order.map((r,i)=>r?`<div class="podium-card ${i===1?"first":""}"><div class="podium-place">${medals[i]}</div><b>${esc(r.nickname)}</b><span>${r.xp} XP</span></div>`:"<div></div>").join("");}
