@@ -3,7 +3,7 @@ import {
   computeLeaderboard, rankLeaderboard, totalClassXp, userRecords, userTotalXp,
   completedBooksCount, currentStreak, activeSeasonMatchesToday, getActiveSeason,
   getSeasonGoal, getPublicSeasonStats
-} from "./stats.js?v=20260916-privacy1";
+} from "./stats.js?v=20261201-season2mar";
 
 const $=id=>document.getElementById(id);
 let service,session,profile,state,unsubscribe,shelfDirty=false;
