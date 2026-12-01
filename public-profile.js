@@ -1,4 +1,4 @@
-import { SEASON_PLAN } from "./stats.js?v=20260916-privacy2";
+import { SEASON_PLAN } from "./stats.js?v=20261201-season2mar";
 
 function dayNumber(date){
   const [y,m,d]=String(date).split("-").map(Number);
